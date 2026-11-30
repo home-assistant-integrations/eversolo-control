@@ -104,7 +104,7 @@ the same commit; to update, change the SHA in both and run `uv lock`.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+Apache License 2.0, see [LICENSE](LICENSE).
 
 ## Disclaimer
 
