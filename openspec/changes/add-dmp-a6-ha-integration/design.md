@@ -117,8 +117,8 @@ integration imports `probatio`, not `voluptuous`. This matters for errors too:
 - [Input/output names are localized (device language `de`)] → `source_list` and the select
   options use device names as shown. Commands use tags internally, so localized names are fine.
   Renaming on the device changes the option strings, which affects automations that use names.
-- [`AudioOutput.enabled` semantics unverified] → List all outputs for now. Filtering is noted
-  as an open question.
+- [`AudioOutput.enabled` semantics unverified] → List all outputs. Decided on 2026-11-30 to keep
+  it that way (see Open Questions).
 - [Upstream API alpha (0.x) changes] → Pin exact version. The test fixtures come from the API
   repo, so upstream payload changes show up in tests.
 - [Many polling errors logged while off] → The coordinator logs the on→off transition once at
@@ -134,7 +134,16 @@ integration from HACS. No stored state outside the config entry.
 
 - Does the A6 report artwork (a URL or `trackArtworkRevision` + an image endpoint)? If yes, add
   `entity_picture` in a follow-up change.
+  **Resolved (2026-11-30):** yes, the device shows artwork for what is playing. Exposing it as
+  `entity_picture` is out of scope for this change and for the dashboard remote; a later change
+  can add it.
 - Should outputs with `enabled == false` be hidden from the select?
+  **Resolved (2026-11-30):** no. The select keeps offering every output the device lists.
 - Is `screen` a toggle or "screen on" only (the German label is "Bildschirm ein")? To be checked
   on the device. It may become a switch if state can be read.
+  **Resolved (2026-11-30, firmware v1.6.40):** it toggles; each press switches the front display
+  on or off. It stays a button: no endpoint known to `eversolo-api` reports the display
+  state (`getPowerOption` only lists static names and tags), so a switch could not show it.
 - Does `poweroff` while playing need a `stop` first? To be checked on the device.
+  **Resolved (2026-11-30, firmware v1.6.40):** no. `poweroff` while playing shuts the device down
+  and the state goes straight from `playing` to `off`.

@@ -37,7 +37,7 @@ Assistant.
 - `power-control`: IR-delegated turn-on, network turn-off, power-state detection, and boot
   transition handling for the first-generation A6.
 - `media-player`: the `media_player` entity (playback, metadata, volume, source selection).
-- `device-controls`: output `select`, `button` entities (reboot, screen), diagnostic sensors.
+- `device-controls`: input and output `select` entities, `button` entities (reboot, screen), diagnostic sensors.
 
 ### Modified Capabilities
 _None. `openspec/specs/` is empty._

@@ -105,8 +105,8 @@
 
 ## 18. Manual verification on a DMP-A6 (gen 1)
 
-- [ ] 18.1 Install into a dev HA instance; set up with the device on; check entities and device page
-- [ ] 18.2 Restart HA with the A6 off → setup succeeds, state `off`
+- [x] 18.1 Install into a dev HA instance; set up with the device on; check entities and device page (2026-11-30, via HACS on the production instance: entry set up through zeroconf while playing; device page shows Eversolo DMP-A6, firmware v1.6.40, MAC; all entities present, diagnostic sensors disabled by default)
+- [x] 18.2 Restart HA with the A6 off → setup succeeds, state `off` (2026-11-30 20:05 restart with the A6 off: entry loaded, media player `off`, selects unavailable; state followed to `playing` when the A6 was switched on at 20:09)
 - [ ] 18.3 Configure a Broadlink/ESPHome IR `remote.send_command` as the turn-on action → turn on works, state follows within about 5 s of boot
-- [ ] 18.4 Turn off from HA → state `off` at once and the device shuts down
-- [ ] 18.5 Resolve the open questions in design.md (artwork, `enabled` outputs, `screen` behavior, poweroff while playing) and record the results
+- [x] 18.4 Turn off from HA → state `off` at once and the device shuts down (2026-11-30 20:29, turned off from HA while playing: `playing` → `off`, device shut down)
+- [x] 18.5 Resolve the open questions in design.md (artwork, `enabled` outputs, `screen` behavior, poweroff while playing) and record the results (2026-11-30: artwork available but out of scope; all outputs stay listed; `screen` toggles; `poweroff` needs no `stop`)

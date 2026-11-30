@@ -34,7 +34,7 @@ Each entry SHALL create a `button` entity with device class `restart` (translati
 - **THEN** `setPowerOption?tag=reboot` is requested
 
 ### Requirement: Screen button
-Each entry SHALL create a `button` entity (translation key `screen`, entity category `config`) that calls `set_power_option(PowerAction.SCREEN)` to switch the front display. It SHALL be unavailable while the device is off.
+Each entry SHALL create a `button` entity (translation key `screen`, entity category `config`) that calls `set_power_option(PowerAction.SCREEN)` to toggle the front display on or off (each press flips it). It SHALL be unavailable while the device is off.
 
 #### Scenario: Press screen
 - **WHEN** the screen button is pressed while the device is on
