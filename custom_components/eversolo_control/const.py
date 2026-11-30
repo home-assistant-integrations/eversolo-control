@@ -1,4 +1,4 @@
-"""Constants for the Eversolo DMP-A6 integration."""
+"""Constants for the Eversolo DMP-Ax integration."""
 
 from __future__ import annotations
 

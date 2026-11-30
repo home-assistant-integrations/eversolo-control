@@ -1,15 +1,20 @@
 {
   "domain": "eversolo_control",
-  "name": "Eversolo DMP-A6",
+  "name": "Eversolo DMP-Ax",
   "codeowners": [],
   "config_flow": true,
   "documentation": "https://github.com/home-assistant-integrations/eversolo-control",
   "integration_type": "device",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/home-assistant-integrations/eversolo-control/issues",
-  "loggers": ["eversolo_api"],
+  "loggers": [
+    "eversolo_api"
+  ],
   "requirements": [
     "eversolo-api@git+https://github.com/home-assistant-integrations/eversolo-api@6fefe80eac3a1d82c627fcd184ef65c690ac37b9"
   ],
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "zeroconf": [
+    "_eversolo._tcp.local."
+  ]
 }

@@ -1,4 +1,4 @@
-"""Audio output select for the Eversolo DMP-A6."""
+"""Audio output select for Eversolo DMP-Ax streamers."""
 
 from __future__ import annotations
 

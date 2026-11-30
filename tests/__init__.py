@@ -1,1 +1,1 @@
-"""Tests for the Eversolo DMP-A6 integration."""
+"""Tests for the Eversolo DMP-Ax integration."""

@@ -1,4 +1,4 @@
-"""The Eversolo DMP-A6 integration."""
+"""The Eversolo DMP-Ax integration."""
 
 from __future__ import annotations
 
@@ -22,8 +22,8 @@ PLATFORMS: list[Platform] = [
 async def async_setup_entry(hass: HomeAssistant, entry: EversoloConfigEntry) -> bool:
     """Set up an Eversolo device from a config entry.
 
-    Never raises ConfigEntryNotReady for an unreachable device: a first-generation
-    DMP-A6 is off most of the time, and "off" is a valid state.
+    Never raises ConfigEntryNotReady for an unreachable device: a streamer that can
+    only be woken by IR is off most of the time, and "off" is a valid state.
     """
     client = EversoloClient(
         entry.data[CONF_HOST],

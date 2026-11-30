@@ -1,8 +1,9 @@
 {
   "config": {
+    "flow_title": "{name}",
     "step": {
       "user": {
-        "title": "Eversolo DMP-A6",
+        "title": "Eversolo DMP-Ax",
         "description": "Enter the address of your Eversolo streamer. The device must be switched on during setup.",
         "data": {
           "host": "Host",
@@ -24,6 +25,10 @@
           "host": "Hostname or IP address of the streamer.",
           "port": "HTTP control port. Leave at 9529 unless you changed it."
         }
+      },
+      "zeroconf_confirm": {
+        "title": "Discovered Eversolo streamer",
+        "description": "Do you want to add {name} ({host}) to Home Assistant?"
       }
     },
     "error": {
@@ -32,6 +37,9 @@
     },
     "abort": {
       "already_configured": "Device is already configured",
+      "cannot_connect": "Cannot reach the device. Make sure it is switched on.",
+      "invalid_response": "The device answered with an unexpected response.",
+      "no_ipv4": "The device did not announce an IPv4 address.",
       "no_mac": "The device did not report a MAC address, so it cannot be identified.",
       "reconfigure_successful": "Re-configuration was successful",
       "unique_id_mismatch": "The device at this address is a different streamer."
@@ -41,7 +49,7 @@
     "step": {
       "init": {
         "title": "Turn-on action",
-        "description": "The first-generation DMP-A6 can only be switched on by infrared. Choose the action that sends the power code, for example `remote.send_command` on an IR blaster. Leave empty to disable turning on from Home Assistant.",
+        "description": "Some Eversolo DMP-Ax streamers can only be switched on by infrared. Choose the action that sends the power code, for example `remote.send_command` on an IR blaster. Leave empty to disable turning on from Home Assistant.",
         "data": {
           "turn_on_action": "Turn-on action"
         }

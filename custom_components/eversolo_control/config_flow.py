@@ -1,7 +1,8 @@
-"""Config flow for the Eversolo DMP-A6 integration."""
+"""Config flow for the Eversolo DMP-Ax integration."""
 
 from __future__ import annotations
 
+from ipaddress import IPv4Address
 from typing import Any
 
 import probatio
@@ -13,6 +14,7 @@ from eversolo_api import (
     EversoloTimeoutError,
 )
 from homeassistant.config_entries import (
+    SOURCE_ZEROCONF,
     ConfigEntry,
     ConfigFlow,
     ConfigFlowResult,
@@ -23,6 +25,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.device_registry import format_mac
+from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
 from .const import (
     CONF_DEVICE_NAME,
@@ -53,10 +56,23 @@ async def _async_get_device_info(hass: HomeAssistant, host: str, port: int) -> D
     return await client.get_device_info()
 
 
+def _discovered_ipv4(discovery_info: ZeroconfServiceInfo) -> str | None:
+    """Return the discovered IPv4 address, preferring the most recent one."""
+    for address in (discovery_info.ip_address, *discovery_info.ip_addresses):
+        if isinstance(address, IPv4Address):
+            return str(address)
+    return None
+
+
 class EversoloConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle a config flow for Eversolo."""
 
     VERSION = 1
+
+    def __init__(self) -> None:
+        self._discovered_host = ""
+        self._discovered_port = DEFAULT_PORT
+        self._discovered_name = ""
 
     @staticmethod
     @callback
@@ -76,33 +92,90 @@ class EversoloConfigFlow(ConfigFlow, domain=DOMAIN):
             errors["base"] = "invalid_response"
         return None
 
+    async def _async_create_from_info(
+        self, info: DeviceInfo, host: str, port: int
+    ) -> ConfigFlowResult:
+        """Create the entry from getModel data; shared by the user and zeroconf steps."""
+        if not info.net_mac:
+            return self.async_abort(reason="no_mac")
+        mac = format_mac(info.net_mac)
+        if self.source == SOURCE_ZEROCONF and mac != self.unique_id:
+            # The address now answers for a different device than the one announced.
+            return self.async_abort(reason="unique_id_mismatch")
+        # Don't refuse a manual setup because a discovery card for the device is open.
+        await self.async_set_unique_id(mac, raise_on_progress=False)
+        self._abort_if_unique_id_configured(updates={CONF_HOST: host, CONF_PORT: port})
+        name = info.device_name or info.display_model or info.model or "Eversolo"
+        return self.async_create_entry(
+            title=name,
+            data={
+                CONF_HOST: host,
+                CONF_PORT: port,
+                CONF_MAC: mac,
+                CONF_MODEL: info.display_model or info.model,
+                CONF_DEVICE_NAME: name,
+            },
+        )
+
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
         if user_input is not None:
             info = await self._async_validate(user_input, errors)
             if info is not None:
-                if not info.net_mac:
-                    return self.async_abort(reason="no_mac")
-                mac = format_mac(info.net_mac)
-                await self.async_set_unique_id(mac)
-                self._abort_if_unique_id_configured(
-                    updates={CONF_HOST: user_input[CONF_HOST], CONF_PORT: user_input[CONF_PORT]}
-                )
-                name = info.device_name or info.display_model or info.model or "Eversolo"
-                return self.async_create_entry(
-                    title=name,
-                    data={
-                        CONF_HOST: user_input[CONF_HOST],
-                        CONF_PORT: user_input[CONF_PORT],
-                        CONF_MAC: mac,
-                        CONF_MODEL: info.display_model or info.model,
-                        CONF_DEVICE_NAME: name,
-                    },
+                return await self._async_create_from_info(
+                    info, user_input[CONF_HOST], user_input[CONF_PORT]
                 )
         return self.async_show_form(
             step_id="user",
             data_schema=self.add_suggested_values_to_schema(_address_schema(), user_input),
             errors=errors,
+        )
+
+    async def async_step_zeroconf(self, discovery_info: ZeroconfServiceInfo) -> ConfigFlowResult:
+        """Handle a `_eversolo._tcp` announcement."""
+        props = discovery_info.properties
+        mac = props.get("net_mac")
+        if not mac:
+            return self.async_abort(reason="no_mac")
+        host = _discovered_ipv4(discovery_info)
+        if host is None:
+            return self.async_abort(reason="no_ipv4")
+        port = discovery_info.port or DEFAULT_PORT
+
+        await self.async_set_unique_id(format_mac(mac))
+        # Known device: keep its address current (reloads only if it changed).
+        self._abort_if_unique_id_configured(updates={CONF_HOST: host, CONF_PORT: port})
+
+        self._discovered_host = host
+        self._discovered_port = port
+        self._discovered_name = props.get("deviceName") or props.get("name") or "Eversolo"
+        self.context["title_placeholders"] = {"name": self._discovered_name}
+        return await self.async_step_zeroconf_confirm()
+
+    async def async_step_zeroconf_confirm(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Ask the user to add the discovered device."""
+        if user_input is not None:
+            try:
+                info = await _async_get_device_info(
+                    self.hass, self._discovered_host, self._discovered_port
+                )
+            except EversoloConnectionError, EversoloTimeoutError:
+                return self.async_abort(reason="cannot_connect")
+            except EversoloResponseError:
+                return self.async_abort(reason="invalid_response")
+            return await self._async_create_from_info(
+                info, self._discovered_host, self._discovered_port
+            )
+
+        self._set_confirm_only()
+        return self.async_show_form(
+            step_id="zeroconf_confirm",
+            description_placeholders={
+                "name": self._discovered_name,
+                "host": self._discovered_host,
+            },
         )
 
     async def async_step_reconfigure(

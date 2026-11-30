@@ -1,4 +1,4 @@
-"""Base entity for the Eversolo DMP-A6 integration."""
+"""Base entity for the Eversolo DMP-Ax integration."""
 
 from __future__ import annotations
 

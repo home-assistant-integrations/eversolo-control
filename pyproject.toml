@@ -1,7 +1,7 @@
 [project]
 name = "eversolo-control"
 version = "0.1.0"
-description = "Home Assistant custom integration for the Eversolo DMP-A6 (first generation)"
+description = "Home Assistant custom integration for Eversolo DMP-Ax streamers"
 readme = "README.md"
 authors = [
     { name = "Thomas Bonk", email = "thomas@meandmymac.de" }

@@ -1,4 +1,4 @@
-"""Fixtures for the Eversolo DMP-A6 integration tests."""
+"""Fixtures for the Eversolo DMP-Ax integration tests."""
 
 from __future__ import annotations
 

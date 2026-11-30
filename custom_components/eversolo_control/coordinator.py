@@ -1,4 +1,4 @@
-"""Polling coordinator for the Eversolo DMP-A6 integration."""
+"""Polling coordinator for the Eversolo DMP-Ax integration."""
 
 from __future__ import annotations
 

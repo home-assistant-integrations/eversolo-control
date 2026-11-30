@@ -44,7 +44,8 @@ _None. `openspec/specs/` is empty._
 
 ## Non-goals
 
-- Second-generation A6, DMP-A8 or other models. They may work, but are not tested or tuned for.
+- Model-specific behavior for other DMP-Ax models. They use the same API and are expected to
+  work; the integration is named generically ("Eversolo DMP-Ax") and does not filter by model.
 - Turning the device on via Wake-on-LAN, or sending IR codes directly. The integration only
   calls the user-configured action.
 - Absolute volume setting (the device API has none).

@@ -23,7 +23,7 @@ device API is wrapped by `eversolo-api` 0.1.0 (same author): an async, typed `ai
 - Tests with `pytest-homeassistant-custom-component`, no hardware needed.
 
 **Non-Goals:**
-- See the proposal: other models, WoL, absolute volume, video, media browsing, discovery,
+- See the proposal: model-specific behavior, WoL, absolute volume, video, media browsing, discovery,
   core submission.
 
 ## Decisions

@@ -1,4 +1,4 @@
-"""Media player for the Eversolo DMP-A6."""
+"""Media player for Eversolo DMP-Ax streamers."""
 
 from __future__ import annotations
 

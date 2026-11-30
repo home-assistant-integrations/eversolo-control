@@ -1,4 +1,4 @@
-"""Diagnostic output sensors for the Eversolo DMP-A6."""
+"""Diagnostic output sensors for Eversolo DMP-Ax streamers."""
 
 from __future__ import annotations
 
