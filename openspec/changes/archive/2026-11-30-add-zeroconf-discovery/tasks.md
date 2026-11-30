@@ -11,4 +11,4 @@
 
 - [x] 2.1 README: mention discovery in setup
 - [x] 2.2 Run ruff, mypy, pytest and `openspec validate --strict`
-- [ ] 2.3 On the device: with the A6 on, the discovery card appears in Home Assistant and adding it works
+- [x] 2.3 On the device: with the A6 on, the discovery card appears in Home Assistant and adding it works
