@@ -1,5 +1,8 @@
 # Eversolo DMP-A6 for Home Assistant
 
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=home-assistant-integrations&repository=eversolo-control&category=integration)
+[![Add integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=eversolo_control)
+
 Custom integration for the **Eversolo DMP-A6 (first generation)** streamer. It uses the
 device's local HTTP API through [`eversolo-api`](https://github.com/home-assistant-integrations/eversolo-api).
 No cloud, no account.
@@ -49,11 +52,26 @@ Turning **off** uses the network API and needs no IR.
 
 ## Installation
 
-### HACS (custom repository)
+### HACS
 
-1. HACS → ⋮ → **Custom repositories** → add this repository's URL, category *Integration*.
-2. Install **Eversolo DMP-A6** and restart Home Assistant.
-3. **Settings → Devices & services → Add integration → Eversolo DMP-A6**.
+1. Click **Open in HACS** to open this repository in your Home Assistant's HACS (it is added
+   as a custom repository if needed):
+
+   [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=home-assistant-integrations&repository=eversolo-control&category=integration)
+
+   Without My Home Assistant: HACS → ⋮ → **Custom repositories** → add
+   `https://github.com/home-assistant-integrations/eversolo-control`, type *Integration*.
+2. Click **Download** and restart Home Assistant.
+3. Add the integration:
+
+   [![Add integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=eversolo_control)
+
+### Updating
+
+HACS shows new versions under **Settings → Updates**. To update by hand, open the repository
+in HACS with the button below, then ⋮ → **Redownload**, and restart Home Assistant.
+
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=home-assistant-integrations&repository=eversolo-control&category=integration)
 
 ### Manual
 
@@ -83,6 +101,10 @@ no hardware needed. Behavior is specified in `openspec/`.
 
 `eversolo-api` is installed from its git repository. `pyproject.toml` and `manifest.json` pin
 the same commit; to update, change the SHA in both and run `uv lock`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
 
 ## Disclaimer
 

@@ -45,7 +45,7 @@ async def test_manifest(hass: HomeAssistant) -> None:
     assert integration.manifest["integration_type"] == "device"
     (req,) = [r for r in integration.requirements if r.startswith("eversolo-api")]
     match = re.fullmatch(
-        r"eversolo-api @ git\+https://github\.com/home-assistant-integrations/eversolo-api"
+        r"eversolo-api@git\+https://github\.com/home-assistant-integrations/eversolo-api"
         r"@([0-9a-f]{40})",
         req,
     )

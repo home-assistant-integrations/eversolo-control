@@ -91,10 +91,11 @@ loop mode, which is how the device behaves.
 ### D8: Dependency pinning
 `eversolo-api` is used from its git repository. `pyproject.toml` (uv git source) and
 `manifest.json`
-(`eversolo-api @ git+https://github.com/home-assistant-integrations/eversolo-api@<commit>`) pin
+(`eversolo-api@git+https://github.com/home-assistant-integrations/eversolo-api@<commit>`) pin
 the same full commit SHA. Home Assistant's pip install accepts this PEP 508 direct reference.
-A commit (not a branch) keeps installs reproducible. To update, bump the SHA in both files and
-run `uv lock`.
+It is written without spaces around `@`, because hassfest rejects requirements that contain a
+space. A commit (not a branch) keeps installs reproducible. To update, bump the SHA in both
+files and run `uv lock`.
 - *Alternative: publish to PyPI and pin `==0.1.0`.* Cleaner, but not needed for a HACS custom
   integration. It can be switched later without a user-visible change.
 
