@@ -1,0 +1,21 @@
+{
+  "status": 200,
+  "data": [
+    {
+      "name": "Ausschalten",
+      "tag": "poweroff"
+    },
+    {
+      "name": "Neustarten",
+      "tag": "reboot"
+    },
+    {
+      "name": "Bildschirm ein",
+      "tag": "screen"
+    },
+    {
+      "name": "Zeitgesteuertes Herunterfahren",
+      "tag": "timeshutdown"
+    }
+  ]
+}

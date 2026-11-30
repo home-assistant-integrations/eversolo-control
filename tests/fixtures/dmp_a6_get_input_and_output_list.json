@@ -1,0 +1,101 @@
+{
+  "status": 200,
+  "isSupportHideInput": true,
+  "hideInputTag": "",
+  "inputData": [
+    {
+      "name": "Interner Player",
+      "historyName": "Interner Player",
+      "tag": "XMOS",
+      "isEdit": false,
+      "index": 0,
+      "icon": "/SystemSettings/getItemSettingIcon?iconName=XMOS.png",
+      "selecticon": "/SystemSettings/getItemSettingIcon?iconName=XMOS_select.png"
+    },
+    {
+      "name": "Bluetooth-Eingang",
+      "historyName": "Bluetooth-Eingang",
+      "tag": "BT",
+      "isEdit": false,
+      "index": 1,
+      "icon": "/SystemSettings/getItemSettingIcon?iconName=BT.png",
+      "selecticon": "/SystemSettings/getItemSettingIcon?iconName=BT_select.png"
+    },
+    {
+      "name": "USB-C-Eingang",
+      "historyName": "USB-C-Eingang",
+      "tag": "USB",
+      "isEdit": false,
+      "index": 2,
+      "icon": "/SystemSettings/getItemSettingIcon?iconName=USB.png",
+      "selecticon": "/SystemSettings/getItemSettingIcon?iconName=USB_select.png"
+    },
+    {
+      "name": "Optischer Eingang",
+      "historyName": "Optischer Eingang",
+      "tag": "SPDIF",
+      "isEdit": false,
+      "index": 3,
+      "icon": "/SystemSettings/getItemSettingIcon?iconName=SPDIF.png",
+      "selecticon": "/SystemSettings/getItemSettingIcon?iconName=SPDIF_select.png"
+    },
+    {
+      "name": "Koaxialer Eingang",
+      "historyName": "Koaxialer Eingang",
+      "tag": "RCA",
+      "isEdit": false,
+      "index": 4,
+      "icon": "/SystemSettings/getItemSettingIcon?iconName=RCA.png",
+      "selecticon": "/SystemSettings/getItemSettingIcon?iconName=RCA_select.png"
+    }
+  ],
+  "inputIndex": 3,
+  "inputsetting": {
+    "name": "Optischer Eingang",
+    "info": "„Maximales Format:“PCM 24bit,DOP64,192000 Hz"
+  },
+  "outputData": [
+    {
+      "name": "BAL-XLR",
+      "tag": "XLR",
+      "enable": true,
+      "icon": "/SystemSettings/getItemSettingIcon?iconName=out_XLR.png",
+      "selecticon": "/SystemSettings/getItemSettingIcon?iconName=out_XLR_select.png"
+    },
+    {
+      "name": "Analog-RCA",
+      "tag": "RCA",
+      "enable": true,
+      "icon": "/SystemSettings/getItemSettingIcon?iconName=out_RCA0.png",
+      "selecticon": "/SystemSettings/getItemSettingIcon?iconName=out_RCA0_select.png"
+    },
+    {
+      "name": "XLR/RCA",
+      "tag": "XLRRCA",
+      "enable": true,
+      "icon": "/SystemSettings/getItemSettingIcon?iconName=out_XLR_RCA.png",
+      "selecticon": "/SystemSettings/getItemSettingIcon?iconName=out_XLR_RCA_select.png"
+    }
+  ],
+  "outputInfo": {
+    "vidPid": "",
+    "name": "",
+    "format": "PCM 24bit,MQA,DOP64",
+    "sampleRate": "192000 Hz",
+    "infolist": [
+      {
+        "title": "Format:",
+        "value": "PCM 24bit,MQA,DOP64"
+      },
+      {
+        "title": "Maximale Abtastrate:",
+        "value": "192000 Hz"
+      }
+    ],
+    "isConnect": true,
+    "setUrl": "/SystemSettings/audioSettings/getXlrOutputOption",
+    "title": "XLR/RCA-Ausgang",
+    "option": 3
+  },
+  "outputIndex": 2
+}

@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Eversolo DMP-A6",
+        "description": "Enter the address of your Eversolo streamer. The device must be switched on during setup.",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "Hostname or IP address of the streamer.",
+          "port": "HTTP control port. Leave at 9529 unless you changed it."
+        }
+      },
+      "reconfigure": {
+        "title": "Change address",
+        "description": "Enter the new address of your Eversolo streamer. The device must be switched on.",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "Hostname or IP address of the streamer.",
+          "port": "HTTP control port. Leave at 9529 unless you changed it."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the device. Make sure it is switched on and the address is correct.",
+      "invalid_response": "The device answered with an unexpected response."
+    },
+    "abort": {
+      "already_configured": "Device is already configured",
+      "no_mac": "The device did not report a MAC address, so it cannot be identified.",
+      "reconfigure_successful": "Re-configuration was successful",
+      "unique_id_mismatch": "The device at this address is a different streamer."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Turn-on action",
+        "description": "The first-generation DMP-A6 can only be switched on by infrared. Choose the action that sends the power code, for example `remote.send_command` on an IR blaster. Leave empty to disable turning on from Home Assistant.",
+        "data": {
+          "turn_on_action": "Turn-on action"
+        }
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "audio_output": {
+        "name": "Audio output"
+      }
+    },
+    "button": {
+      "reboot": {
+        "name": "Reboot"
+      },
+      "screen": {
+        "name": "Screen"
+      }
+    },
+    "sensor": {
+      "output_decoder": {
+        "name": "Output decoder"
+      },
+      "output_sample_rate": {
+        "name": "Output sample rate"
+      },
+      "output_bit_depth": {
+        "name": "Output bit depth"
+      }
+    }
+  },
+  "exceptions": {
+    "device_off": {
+      "message": "The device is switched off."
+    },
+    "command_failed": {
+      "message": "Command failed: {error}"
+    },
+    "turn_on_failed": {
+      "message": "The turn-on action failed: {error}"
+    },
+    "unknown_source": {
+      "message": "Unknown source: {source}"
+    },
+    "unknown_output": {
+      "message": "Unknown audio output: {output}"
+    }
+  }
+}
