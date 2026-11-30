@@ -21,7 +21,7 @@ Assistant.
 - `media_player` entity: state, track metadata, position, play/pause/next/previous/seek,
   repeat/shuffle, volume up/down and mute, volume level (read-only), input source selection,
   turn on (configured action), turn off (`power_off()` over the network).
-- `select` entity for the audio output port, `button` entities for reboot and screen toggle,
+- `select` entities for the audio input source and the audio output port, `button` entities for reboot and screen toggle,
   and diagnostic sensors (output decoder, sample rate, bit depth). Firmware is shown on the
   device page.
 - Diagnostics download with the MAC and IP redacted.

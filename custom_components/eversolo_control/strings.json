@@ -58,6 +58,9 @@
   },
   "entity": {
     "select": {
+      "audio_input": {
+        "name": "Audio input"
+      },
       "audio_output": {
         "name": "Audio output"
       }
@@ -96,7 +99,10 @@
       "message": "Unknown source: {source}"
     },
     "unknown_output": {
-      "message": "Unknown audio output: {output}"
+      "message": "Unknown audio output: {option}"
+    },
+    "unknown_input": {
+      "message": "Unknown audio input: {option}"
     }
   }
 }

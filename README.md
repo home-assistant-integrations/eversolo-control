@@ -15,6 +15,7 @@ No cloud, no account.
 | Entity | What it does |
 | --- | --- |
 | `media_player` | State, track title/artist/album, position, play/pause/stop/next/previous/seek, repeat & shuffle, volume up/down and mute, input source, turn on (IR, see below) and turn off |
+| `select` Audio input | Switch the input source (internal player, USB, optical, coaxial, …); same choice as the media player source |
 | `select` Audio output | Switch the output port (XLR, RCA, …) |
 | `button` Reboot / Screen | Reboot the device; switch the front display |
 | `sensor` Output decoder / sample rate / bit depth | Diagnostic, disabled by default |

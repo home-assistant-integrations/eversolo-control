@@ -11,6 +11,21 @@ Each entry SHALL create a `select` entity (translation key `audio_output`) whose
 - **WHEN** the device is off
 - **THEN** the select entity is unavailable
 
+### Requirement: Audio input select
+Each entry SHALL create a `select` entity (translation key `audio_input`) whose options are the names of the audio inputs (last known list while off) and whose current option is the name of the input at `input_index`. Selecting an option SHALL call `set_input()` with that input's tag and refresh the coordinator. An option that matches no known input SHALL be rejected with a service validation error without contacting the device. The entity SHALL be unavailable while the device is off. It offers the same choice as the media player's source list.
+
+#### Scenario: Switch to the coaxial input
+- **WHEN** the user selects `Koaxialer Eingang` and that input has tag `RCA`
+- **THEN** `setInputList?tag=RCA` is requested and the select shows `Koaxialer Eingang` after the refresh
+
+#### Scenario: Unknown input
+- **WHEN** the user selects an option that is not a known input name
+- **THEN** a service validation error is raised and no request is sent
+
+#### Scenario: Device off
+- **WHEN** the device is off
+- **THEN** the select entity is unavailable
+
 ### Requirement: Reboot button
 Each entry SHALL create a `button` entity with device class `restart` (translation key `reboot`, entity category `config`) that calls `reboot()`. It SHALL be unavailable while the device is off.
 

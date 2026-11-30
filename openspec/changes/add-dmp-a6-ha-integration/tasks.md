@@ -89,6 +89,7 @@
 - [x] 15.1 Test and implement the `select.py` audio output entity (options, current option, `set_output` by tag, unavailable while off)
 - [x] 15.2 Test and implement the `button.py` reboot (`restart` class) and screen buttons (config category, unavailable while off, error mapping)
 - [x] 15.3 Test and implement the `sensor.py` decoder, sample rate and bit depth diagnostic sensors (disabled by default, `0` → `None`)
+- [x] 15.4 Test and implement the `select.py` audio input entity (options, current option, `set_input` by tag, unknown option rejected, unavailable while off), sharing one description-driven select class with the output entity
 
 ## 16. Diagnostics
 

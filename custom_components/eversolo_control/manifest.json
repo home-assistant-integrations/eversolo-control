@@ -13,7 +13,7 @@
   "requirements": [
     "eversolo-api@git+https://github.com/home-assistant-integrations/eversolo-api@484ae516ade9c901a61a30c0e19923108bfe68c5"
   ],
-  "version": "0.1.0",
+  "version": "0.1.1",
   "zeroconf": [
     "_eversolo._tcp.local."
   ]

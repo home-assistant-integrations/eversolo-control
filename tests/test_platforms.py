@@ -17,13 +17,14 @@ from homeassistant.components.select import (
 )
 from homeassistant.const import ATTR_ENTITY_ID, STATE_UNAVAILABLE, STATE_UNKNOWN, EntityCategory
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from .conftest import audio_io, music_state, set_device_off, setup_entry
 
 SELECT = "select.dmp_a6_audio_output"
+INPUT_SELECT = "select.dmp_a6_audio_input"
 REBOOT = "button.dmp_a6_reboot"
 SCREEN = "button.dmp_a6_screen"
 DECODER = "sensor.dmp_a6_output_decoder"
@@ -74,6 +75,66 @@ async def test_output_select_unavailable_while_off(
     hass: HomeAssistant, off_integration: MockConfigEntry
 ) -> None:
     assert _state(hass, SELECT) == STATE_UNAVAILABLE
+
+
+async def test_output_select_unknown_option(
+    hass: HomeAssistant, mock_client: MagicMock, init_integration: MockConfigEntry
+) -> None:
+    with pytest.raises(ServiceValidationError):
+        await hass.services.async_call(
+            SELECT_DOMAIN,
+            SERVICE_SELECT_OPTION,
+            {ATTR_ENTITY_ID: SELECT, ATTR_OPTION: "HDMI"},
+            blocking=True,
+        )
+    mock_client.set_output.assert_not_called()
+
+
+async def test_input_select(
+    hass: HomeAssistant, mock_client: MagicMock, init_integration: MockConfigEntry
+) -> None:
+    state = hass.states.get(INPUT_SELECT)
+    assert state is not None
+    assert state.name == "DMP-A6 Audio input"
+    assert state.state == "Optischer Eingang"
+    assert state.attributes["options"] == [
+        "Interner Player",
+        "Bluetooth-Eingang",
+        "USB-C-Eingang",
+        "Optischer Eingang",
+        "Koaxialer Eingang",
+    ]
+
+    mock_client.get_audio_io.return_value = audio_io(inputIndex=4)
+    await hass.services.async_call(
+        SELECT_DOMAIN,
+        SERVICE_SELECT_OPTION,
+        {ATTR_ENTITY_ID: INPUT_SELECT, ATTR_OPTION: "Koaxialer Eingang"},
+        blocking=True,
+    )
+    mock_client.set_input.assert_awaited_once_with("RCA")
+    await init_integration.runtime_data.coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert _state(hass, INPUT_SELECT) == "Koaxialer Eingang"
+
+
+async def test_input_select_unknown_option(
+    hass: HomeAssistant, mock_client: MagicMock, init_integration: MockConfigEntry
+) -> None:
+    with pytest.raises(ServiceValidationError):
+        await hass.services.async_call(
+            SELECT_DOMAIN,
+            SERVICE_SELECT_OPTION,
+            {ATTR_ENTITY_ID: INPUT_SELECT, ATTR_OPTION: "Phono"},
+            blocking=True,
+        )
+    mock_client.set_input.assert_not_called()
+
+
+async def test_input_select_unavailable_while_off(
+    hass: HomeAssistant, off_integration: MockConfigEntry
+) -> None:
+    assert _state(hass, INPUT_SELECT) == STATE_UNAVAILABLE
 
 
 # ---------------------------------------------------------------- buttons
