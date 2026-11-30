@@ -1020,7 +1020,7 @@ wheels = [
 [[package]]
 name = "eversolo-api"
 version = "0.1.0"
-source = { git = "https://github.com/home-assistant-integrations/eversolo-api?rev=6fefe80eac3a1d82c627fcd184ef65c690ac37b9#6fefe80eac3a1d82c627fcd184ef65c690ac37b9" }
+source = { git = "https://github.com/home-assistant-integrations/eversolo-api?rev=484ae516ade9c901a61a30c0e19923108bfe68c5#484ae516ade9c901a61a30c0e19923108bfe68c5" }
 dependencies = [
     { name = "aiohttp" },
 ]
@@ -1044,7 +1044,7 @@ dev = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "eversolo-api", git = "https://github.com/home-assistant-integrations/eversolo-api?rev=6fefe80eac3a1d82c627fcd184ef65c690ac37b9" },
+    { name = "eversolo-api", git = "https://github.com/home-assistant-integrations/eversolo-api?rev=484ae516ade9c901a61a30c0e19923108bfe68c5" },
     { name = "homeassistant", specifier = "==2026.10.4" },
     { name = "mypy", specifier = ">=1.13" },
     { name = "pytest-cov", specifier = ">=6.0" },

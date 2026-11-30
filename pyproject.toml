@@ -24,7 +24,7 @@ package = false
 
 [tool.uv.sources]
 # eversolo-api comes from its git repo, pinned to a commit (see design D8).
-eversolo-api = { git = "https://github.com/home-assistant-integrations/eversolo-api", rev = "6fefe80eac3a1d82c627fcd184ef65c690ac37b9" }
+eversolo-api = { git = "https://github.com/home-assistant-integrations/eversolo-api", rev = "484ae516ade9c901a61a30c0e19923108bfe68c5" }
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
