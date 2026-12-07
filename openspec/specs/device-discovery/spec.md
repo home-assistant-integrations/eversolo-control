@@ -18,8 +18,11 @@ announces itself.
 When a `_eversolo._tcp` service is discovered, the config flow SHALL set the unique ID to the
 TXT `net_mac`, normalized with `format_mac`, and SHALL show a confirmation step titled with the
 TXT `deviceName` (falling back to `name`, then `Eversolo`) and the discovered address. The host
-SHALL be the discovered IPv4 address and the port the discovered port (default `9529`). On
-confirmation the flow SHALL call `get_device_info()` and create the same entry as the user step.
+SHALL be the TXT `host` when it is a valid IPv4 address, otherwise the first discovered IPv4
+address; the port SHALL be the discovered port (default `9529`). The TXT `host` comes first
+because the service's SRV target is the generic `Android.local`, whose resolved address can
+belong to another Android device. On confirmation the flow SHALL call `get_device_info()` and
+create the same entry as the user step.
 
 #### Scenario: Device discovered and confirmed
 - **WHEN** a service with `net_mac` `80:0a:80:00:00:01`, `deviceName` `DMP-A6`, address
@@ -31,8 +34,16 @@ confirmation the flow SHALL call `get_device_info()` and create the same entry a
 - **WHEN** a discovered service has no `net_mac` property
 - **THEN** the flow aborts with `no_mac` without contacting the device
 
+#### Scenario: TXT host differs from the resolved address
+- **WHEN** a discovered service resolves to `192.168.1.35` and its TXT `host` is `192.168.1.46`
+- **THEN** the flow uses host `192.168.1.46`
+
+#### Scenario: TXT host is not an IPv4 address
+- **WHEN** a discovered service's TXT `host` is missing, empty, a hostname or an IPv6 address
+- **THEN** the flow uses the first discovered IPv4 address
+
 #### Scenario: Only IPv6 addresses
-- **WHEN** a discovered service has no IPv4 address
+- **WHEN** a discovered service has no valid TXT `host` and no IPv4 address
 - **THEN** the flow aborts with `no_ipv4`
 
 #### Scenario: Device unreachable on confirm
@@ -51,6 +62,12 @@ the entry.
 #### Scenario: Device got a new IP
 - **WHEN** a configured device with host `192.168.1.46` is discovered at `192.168.1.77`
 - **THEN** the flow aborts with `already_configured` and the entry's host is `192.168.1.77`
+
+#### Scenario: New IP arrives while the entry is still being set up
+- **WHEN** the entry's host changes from `192.168.1.46` to `192.168.1.77` while its setup is
+  still waiting on `192.168.1.46` (Home Assistant does not reload an entry in that state)
+- **THEN** setup schedules a reload when it finishes, and the reloaded entry polls
+  `192.168.1.77`
 
 ### Requirement: Manual setup alongside discovery
 The manual user step SHALL NOT abort because a discovery flow for the same device is in progress.

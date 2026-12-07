@@ -137,6 +137,37 @@ async def test_discovery_ipv6_only(hass: HomeAssistant, mock_client: MagicMock) 
     assert result["reason"] == "no_ipv4"
 
 
+async def test_discovery_prefers_txt_host(hass: HomeAssistant, mock_client: MagicMock) -> None:
+    """The device's own TXT `host` beats the A record of the shared `Android.local` name."""
+    result = await _discover(hass, zeroconf_info(addresses=["192.168.1.35"], host=HOST))
+    assert result["description_placeholders"]["host"] == HOST
+
+
+async def test_discovery_txt_host_without_ipv4_record(
+    hass: HomeAssistant, mock_client: MagicMock
+) -> None:
+    result = await _discover(hass, zeroconf_info(addresses=["2001:db8::46"], host=HOST))
+    assert result["description_placeholders"]["host"] == HOST
+
+
+@pytest.mark.parametrize("txt_host", ["", "Android.local", "2001:db8::46", "192.168.1"])
+async def test_discovery_invalid_txt_host_falls_back(
+    hass: HomeAssistant, mock_client: MagicMock, txt_host: str
+) -> None:
+    result = await _discover(hass, zeroconf_info(host=txt_host))
+    assert result["description_placeholders"]["host"] == HOST
+
+
+async def test_discovery_known_device_keeps_txt_host(
+    hass: HomeAssistant, mock_client: MagicMock, mock_config_entry: MockConfigEntry
+) -> None:
+    """A wrong resolved address must not overwrite the address the device reports."""
+    mock_config_entry.add_to_hass(hass)
+    result = await _discover(hass, zeroconf_info(addresses=["192.168.1.35"], host=HOST))
+    assert result["reason"] == "already_configured"
+    assert mock_config_entry.data[CONF_HOST] == HOST
+
+
 async def test_discovery_already_configured_updates_host(
     hass: HomeAssistant, mock_client: MagicMock, mock_config_entry: MockConfigEntry
 ) -> None:

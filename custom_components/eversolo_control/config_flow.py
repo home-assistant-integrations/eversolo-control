@@ -57,7 +57,17 @@ async def _async_get_device_info(hass: HomeAssistant, host: str, port: int) -> D
 
 
 def _discovered_ipv4(discovery_info: ZeroconfServiceInfo) -> str | None:
-    """Return the discovered IPv4 address, preferring the most recent one."""
+    """Return the device's IPv4 address.
+
+    Prefers the `host` the device writes into its TXT record: the service points
+    at the generic hostname `Android.local`, which other Android devices on the
+    network may answer for, so its resolved address can belong to another device.
+    Falls back to the resolved addresses, the most recent first.
+    """
+    try:
+        return str(IPv4Address(discovery_info.properties.get("host") or ""))
+    except ValueError:
+        pass
     for address in (discovery_info.ip_address, *discovery_info.ip_addresses):
         if isinstance(address, IPv4Address):
             return str(address)

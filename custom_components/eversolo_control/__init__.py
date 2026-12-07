@@ -25,11 +25,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: EversoloConfigEntry) -> 
     Never raises ConfigEntryNotReady for an unreachable device: a streamer that can
     only be woken by IR is off most of the time, and "off" is a valid state.
     """
-    client = EversoloClient(
-        entry.data[CONF_HOST],
-        entry.data[CONF_PORT],
-        session=async_get_clientsession(hass),
-    )
+    address = (entry.data[CONF_HOST], entry.data[CONF_PORT])
+    client = EversoloClient(*address, session=async_get_clientsession(hass))
 
     assert entry.unique_id is not None
     dr.async_get(hass).async_get_or_create(
@@ -46,6 +43,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: EversoloConfigEntry) -> 
     entry.runtime_data = EversoloRuntimeData(client=client, coordinator=coordinator)
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    # Discovery may store a new address while this setup still waits on the old
+    # one (the first refresh can take the full timeout). Home Assistant only
+    # reloads loaded entries, so that update would never reach the client.
+    if (entry.data[CONF_HOST], entry.data[CONF_PORT]) != address:
+        hass.config_entries.async_schedule_reload(entry.entry_id)
     return True
 
 

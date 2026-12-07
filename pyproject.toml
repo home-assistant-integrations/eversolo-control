@@ -1,6 +1,6 @@
 [project]
 name = "eversolo-control"
-version = "0.1.1"
+version = "0.1.2"
 description = "Home Assistant custom integration for Eversolo DMP-Ax streamers"
 readme = "README.md"
 authors = [

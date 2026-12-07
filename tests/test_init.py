@@ -6,11 +6,11 @@ import json
 import re
 import tomllib
 from pathlib import Path
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 from eversolo_api import EversoloConnectionError, EversoloResponseError, EversoloTimeoutError
 from homeassistant.config_entries import ConfigEntryState
-from homeassistant.const import STATE_OFF, STATE_PLAYING, STATE_UNAVAILABLE
+from homeassistant.const import CONF_HOST, STATE_OFF, STATE_PLAYING, STATE_UNAVAILABLE
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.loader import async_get_integration
@@ -30,6 +30,7 @@ from .conftest import (
     MAC,
     MEDIA_PLAYER,
     device_info,
+    music_state,
     poll,
     set_device_off,
     set_device_on,
@@ -186,3 +187,50 @@ async def test_diagnostics_redacted(
     assert diag["coordinator"]["music_state"]["playingMusic"]["title"] == "The Model"
     for secret in (MAC, HOST, device_info().ip or "", "80:0a:80"):
         assert secret not in text
+
+
+async def test_address_change_during_setup_reaches_client(
+    hass: HomeAssistant, mock_client: MagicMock, mock_config_entry: MockConfigEntry
+) -> None:
+    """A new address stored while setup still waits on the old one must not be lost.
+
+    Discovery updates the entry, but Home Assistant only reloads entries that are
+    loaded; during setup the update was stored and the client kept the old address.
+    """
+    new_host = "192.168.1.77"
+    calls = 0
+
+    async def get_music_state() -> object:
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            # What the zeroconf flow does while the first refresh hangs on the old IP.
+            hass.config_entries.async_update_entry(
+                mock_config_entry, data={**mock_config_entry.data, CONF_HOST: new_host}
+            )
+            raise EversoloTimeoutError("old address")
+        return music_state()
+
+    mock_client.get_music_state.side_effect = get_music_state
+    with patch(
+        "custom_components.eversolo_control.EversoloClient", return_value=mock_client
+    ) as client_cls:
+        mock_config_entry.add_to_hass(hass)
+        # The result is not asserted: the reload this test expects is already
+        # under way when the first setup reports its state.
+        await hass.config_entries.async_setup(mock_config_entry.entry_id)
+        await hass.async_block_till_done()
+
+    assert client_cls.call_count == 2
+    assert client_cls.call_args.args[:2] == (new_host, 9529)
+    assert mock_config_entry.state is ConfigEntryState.LOADED
+    assert hass.states.get(MEDIA_PLAYER).state == STATE_PLAYING
+
+
+async def test_unrelated_entry_update_does_not_reload(
+    hass: HomeAssistant, init_integration: MockConfigEntry
+) -> None:
+    coordinator = init_integration.runtime_data.coordinator
+    hass.config_entries.async_update_entry(init_integration, title="Wohnzimmer")
+    await hass.async_block_till_done()
+    assert init_integration.runtime_data.coordinator is coordinator
